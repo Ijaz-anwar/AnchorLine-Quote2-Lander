@@ -41,6 +41,20 @@ function App() {
         window.fbq('track', 'PageView');
       }
     }, 250); // Slightly longer delay to ensure DOM and Meta script are sync'd
+
+    // Hash Scroll Handling
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 300); // Wait for page to render
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+
     return () => clearTimeout(timer);
   }, [location])
 

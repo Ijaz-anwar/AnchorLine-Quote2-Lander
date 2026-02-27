@@ -77,6 +77,17 @@ const Hero = () => {
               </div>
             </div>
           </div>
+          {/* Mobile CTA above Chatbot */}
+          <div className="hero-mobile-cta">
+            <a
+              href="tel:+19412496799"
+              className="btn-primary my-vibrate-button"
+              onClick={() => { if (window.fbq) window.fbq('track', 'Contact'); }}
+            >
+              <span>Call Now: (941) 249-6799</span>
+            </a>
+          </div>
+
           {/* Chatbot in Hero Section */}
           <div className="hero-chatbot">
             <AutoInsuranceChatbot isOpen={true} />
